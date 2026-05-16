@@ -1,0 +1,359 @@
+/* ===========================================
+   نظام إدارة المراسلات - الحركات والأنيميشن
+   =========================================== */
+
+/* Fade In */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Fade In Up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fade In Down */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Slide Down */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        max-height: 1000px;
+        transform: translateY(0);
+    }
+}
+
+/* Slide Left */
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide Right */
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Bounce */
+@keyframes bounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Pulse */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(46, 125, 50, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(46, 125, 50, 0);
+    }
+}
+
+/* Shake */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+/* Scale In */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Scale Out */
+@keyframes scaleOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+/* Rotate */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Float */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Shimmer (للتأثيرات اللامعة) */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* تأثيرات التطبيق */
+
+/* عناصر القائمة */
+.nav-item {
+    transition: all var(--transition-fast);
+}
+
+.nav-item:active {
+    animation: pulse 0.3s ease;
+}
+
+/* البطاقات الإحصائية */
+.stat-card {
+    transition: all var(--transition-normal);
+}
+
+.stat-card:active {
+    animation: bounce 0.3s ease;
+}
+
+/* أزرار PIN */
+.pin-btn {
+    transition: all var(--transition-fast);
+}
+
+.pin-btn:active {
+    transform: scale(0.95);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* النماذج */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    animation: scaleIn 0.2s ease;
+}
+
+/* الإشعارات */
+.toast {
+    animation: slideDown 0.3s ease;
+}
+
+.toast.success {
+    animation: slideDown 0.3s ease, slideLeft 0.3s ease 0.3s;
+}
+
+.toast.error {
+    animation: slideDown 0.3s ease, shake 0.3s ease 0.3s;
+}
+
+/* النوافذ المنبثقة */
+.modal-content {
+    animation: modalSlide 0.3s ease;
+}
+
+@keyframes modalSlide {
+    from {
+        transform: translateY(-30px) scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* العناصر الجديدة في القائمة */
+.memo-item {
+    animation: fadeInUp 0.3s ease;
+}
+
+.memo-item:nth-child(2) {
+    animation-delay: 0.05s;
+}
+
+.memo-item:nth-child(3) {
+    animation-delay: 0.1s;
+}
+
+.memo-item:nth-child(4) {
+    animation-delay: 0.15s;
+}
+
+.memo-item:nth-child(5) {
+    animation-delay: 0.2s;
+}
+
+/* رسم بياني */
+.bar {
+    transition: height 0.5s ease, background 0.3s ease;
+}
+
+.bar:hover {
+    animation: pulse 0.5s ease infinite;
+}
+
+/* Skeleton Loading */
+.skeleton {
+    background: linear-gradient(90deg,
+        var(--bg-tertiary) 25%,
+        var(--bg-secondary) 50%,
+        var(--bg-tertiary) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: var(--radius-sm);
+}
+
+/* تأثيرات النجاح والخطأ */
+.success-animation {
+    animation: bounce 0.5s ease;
+}
+
+.error-animation {
+    animation: shake 0.5s ease;
+}
+
+/* تأثيرات الأزرار */
+.btn-primary:active,
+.btn-secondary:active {
+    transform: scale(0.98);
+}
+
+.attachment-btn:active {
+    transform: scale(0.95);
+}
+
+/* تأثير اللمعان للتمييز */
+.highlight {
+    position: relative;
+    overflow: hidden;
+}
+
+.highlight::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255,255,255,0.3),
+        transparent);
+    animation: shimmer 2s infinite;
+}
+
+/* تحريك الأيقونات */
+.nav-item svg,
+.stat-icon svg,
+.action-btn svg {
+    transition: transform var(--transition-fast);
+}
+
+.nav-item:hover svg,
+.stat-icon:hover svg,
+.action-btn:hover svg {
+    transform: scale(1.1);
+}
+
+/* تأثير الظهور البطيء */
+.slow-appear {
+    animation: fadeInUp 0.5s ease forwards;
+    opacity: 0;
+}
+
+.slow-appear:nth-child(1) { animation-delay: 0.1s; }
+.slow-appear:nth-child(2) { animation-delay: 0.2s; }
+.slow-appear:nth-child(3) { animation-delay: 0.3s; }
+.slow-appear:nth-child(4) { animation-delay: 0.4s; }
+.slow-appear:nth-child(5) { animation-delay: 0.5s; }
+.slow-appear:nth-child(6) { animation-delay: 0.6s; }
+
+/* تحسين الأداء للحركات */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* تأثير hover محسن */
+.hover-lift {
+    transition: transform var(--transition-normal),
+                box-shadow var(--transition-normal);
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
